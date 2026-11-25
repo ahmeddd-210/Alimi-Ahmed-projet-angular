@@ -1,0 +1,28 @@
+<div class="page-header">
+  <div>
+    <h2>Abonnements</h2>
+    <p>{{ total() }} formule(s) proposée(s) par le club</p>
+  </div>
+</div>
+
+@if (abonnements().length === 0) {
+  <div class="card empty">
+    <div class="icon">💳</div>
+    <h3>Aucun abonnement</h3>
+    <p>Créez votre premier abonnement pour le voir apparaître ici.</p>
+  </div>
+} @else {
+  <div class="grid">
+    @for (a of abonnements(); track a.id) {
+      <article class="card abo">
+        <span class="badge">{{ a.dureeMois }} mois</span>
+        <h3>{{ a.nom }}</h3>
+        <p class="prix">{{ a.prix }} <small>TND</small></p>
+        <p class="desc">{{ a.description || 'Aucune description' }}</p>
+        <div class="actions">
+          <button class="btn btn-danger" (click)="supprimer(a.id)">🗑 Supprimer</button>
+        </div>
+      </article>
+    }
+  </div>
+}
