@@ -1,0 +1,54 @@
+<form class="card form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+  @if (erreur) {
+    <div class="alert">{{ erreur }}</div>
+  }
+
+  <div class="field">
+    <label for="nom">Nom</label>
+    <input id="nom" formControlName="nom" placeholder="Ex. Mensuel" />
+    @if (nom.touched && nom.errors) {
+      <small class="error">
+        @if (nom.errors['required']) { Le nom est obligatoire. }
+        @else if (nom.errors['chiffres']) { Le nom ne doit pas contenir de chiffres. }
+        @else if (nom.errors['maxlength']) { 100 caractères maximum. }
+      </small>
+    }
+  </div>
+
+  <div class="row">
+    <div class="field">
+      <label for="prix">Prix (TND)</label>
+      <input id="prix" type="number" step="0.5" formControlName="prix" />
+      @if (prix.touched && prix.errors) {
+        <small class="error">
+          @if (prix.errors['required']) { Le prix est obligatoire. }
+          @else if (prix.errors['min']) { Le prix minimal est 0,5. }
+          @else if (prix.errors['multiple']) { Le prix doit être un multiple de 0,5. }
+        </small>
+      }
+    </div>
+
+    <div class="field">
+      <label for="duree">Durée (mois)</label>
+      <input id="duree" type="number" formControlName="dureeMois" />
+      @if (dureeMois.touched && dureeMois.errors) {
+        <small class="error">La durée doit être comprise entre 1 et 36 mois.</small>
+      }
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="description">Description</label>
+    <textarea id="description" rows="3" formControlName="description"></textarea>
+    @if (description.errors?.['maxlength']) {
+      <small class="error">500 caractères maximum.</small>
+    }
+  </div>
+
+  <div class="buttons">
+    <button type="button" class="btn btn-ghost" (click)="annuler.emit()">Annuler</button>
+    <button type="submit" class="btn btn-primary" [disabled]="enCours">
+      {{ enCours ? 'Enregistrement...' : (abonnement ? 'Mettre à jour' : 'Créer') }}
+    </button>
+  </div>
+</form>
