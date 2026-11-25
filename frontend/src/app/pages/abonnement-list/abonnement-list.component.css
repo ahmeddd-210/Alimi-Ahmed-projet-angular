@@ -12,8 +12,7 @@
 .prix { margin: 0; font-size: 2.2rem; font-weight: 700; color: var(--primary); }
 .prix small { font-size: 0.9rem; color: var(--muted); font-weight: 500; }
 .desc { margin: 0; color: var(--muted); flex: 1; }
-.actions { padding-top: 12px; border-top: 1px solid var(--border); }
-.abo .badge { align-self: flex-start; }
+.actions { display: flex; gap: 10px; padding-top: 12px; border-top: 1px solid var(--border); }.abo .badge { align-self: flex-start; }
 .grid {
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
 }
