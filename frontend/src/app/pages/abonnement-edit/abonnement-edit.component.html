@@ -1,0 +1,13 @@
+<div class="page-header">
+  <div>
+    <h2>{{ id === null ? 'Nouvel abonnement' : 'Modifier l\'abonnement' }}</h2>
+    <p>Renseignez les informations de la formule.</p>
+  </div>
+</div>
+
+<app-abonnement-form
+  [abonnement]="abonnement()"
+  [erreur]="erreur()"
+  [enCours]="enCours()"
+  (enregistrer)="sauvegarder($event)"
+  (annuler)="retour()" />

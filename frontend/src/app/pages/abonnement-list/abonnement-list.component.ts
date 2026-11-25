@@ -1,9 +1,10 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { AbonnementService } from '../../services/abonnement.service';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-abonnement-list',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './abonnement-list.component.html',
   styleUrl: './abonnement-list.component.css'
 })

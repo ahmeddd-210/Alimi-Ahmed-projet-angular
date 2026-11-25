@@ -3,6 +3,7 @@
     <h2>Abonnements</h2>
     <p>{{ total() }} formule(s) proposée(s) par le club</p>
   </div>
+  <a class="btn btn-primary" routerLink="/abonnements/nouveau">＋ Nouvel abonnement</a>
 </div>
 
 @if (abonnements().length === 0) {
@@ -20,6 +21,7 @@
         <p class="prix">{{ a.prix }} <small>TND</small></p>
         <p class="desc">{{ a.description || 'Aucune description' }}</p>
         <div class="actions">
+          <a class="btn btn-ghost" [routerLink]="['/abonnements', a.id, 'modifier']">✏️ Modifier</a>
           <button class="btn btn-danger" (click)="supprimer(a.id)">🗑 Supprimer</button>
         </div>
       </article>
