@@ -52,7 +52,7 @@ public class ReservationController {
         return service.create(request);
     }
 
-    @PatchMapping("/{id}/cancel")
+    @PutMapping("/{id}/cancel")
     @Operation(summary = "Annule une réservation (libère la place)")
     @ApiResponse(responseCode = "200", description = "Réservation annulée")
     @ApiResponse(responseCode = "404", description = "Réservation introuvable", content = @Content)
