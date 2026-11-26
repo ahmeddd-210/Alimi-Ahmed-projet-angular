@@ -1,0 +1,6 @@
+.filtres { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 24px; }
+.chip { padding: 7px 16px; border-radius: 999px; border: 1px solid var(--border); background: #fff;
+        font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; color: var(--muted); }
+.chip.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+.check { display: flex; align-items: center; gap: 8px; margin: 0 0 0 auto; font-weight: 500; }
+.check input { width: auto; }

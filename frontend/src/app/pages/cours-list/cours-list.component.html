@@ -1,0 +1,32 @@
+<div class="page-header">
+  <div>
+    <h2>Planning des cours</h2>
+    <p>{{ liste().length }} cours affiché(s)</p>
+  </div>
+  <a class="btn btn-primary" routerLink="/cours/nouveau">＋ Nouveau cours</a>
+</div>
+
+<div class="filtres">
+  <button class="chip" [class.on]="filtreNiveau() === null" (click)="filtreNiveau.set(null)">Tous</button>
+  @for (n of niveaux; track n) {
+    <button class="chip" [class.on]="filtreNiveau() === n" (click)="filtreNiveau.set(n)">{{ n }}</button>
+  }
+  <label class="check">
+    <input type="checkbox" [checked]="masquerPasses()" (change)="masquerPasses.set(!masquerPasses())" />
+    Masquer les cours passés
+  </label>
+</div>
+
+@if (liste().length === 0) {
+  <div class="card empty">
+    <div class="icon">📅</div>
+    <h3>Aucun cours</h3>
+    <p>Ajoutez un cours ou modifiez les filtres.</p>
+  </div>
+} @else {
+  <div class="grid">
+    @for (c of liste(); track c.id) {
+      <app-course-card [cours]="c" (supprimer)="supprimer($event)" />
+    }
+  </div>
+}

@@ -1,0 +1,63 @@
+<form class="card form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+  @if (erreur) {
+    <div class="alert">{{ erreur }}</div>
+  }
+
+  <div class="row">
+    <div class="field">
+      <label for="titre">Titre</label>
+      <input id="titre" formControlName="titre" placeholder="Yoga" />
+      @if (titre.touched && titre.errors) { <small class="error">Le titre est obligatoire.</small> }
+    </div>
+    <div class="field">
+      <label for="coach">Coach</label>
+      <input id="coach" formControlName="coach" placeholder="Karim Trabelsi" />
+      @if (coach.touched && coach.errors) { <small class="error">Le coach est obligatoire.</small> }
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="field">
+      <label for="salle">Salle</label>
+      <input id="salle" formControlName="salle" placeholder="Salle A" />
+    </div>
+    <div class="field">
+      <label for="niveau">Niveau</label>
+      <select id="niveau" formControlName="niveau">
+        <option [ngValue]="null">Tous niveaux</option>
+        @for (n of niveaux; track n) { <option [ngValue]="n">{{ n }}</option> }
+      </select>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="date">Date et heure</label>
+    <input id="date" type="datetime-local" formControlName="dateHeure" />
+    @if (dateHeure.touched && dateHeure.errors) {
+      <small class="error">
+        @if (dateHeure.errors['required']) { La date est obligatoire. }
+        @else if (dateHeure.errors['dateFuture']) { Le cours doit être programmé dans le futur. }
+      </small>
+    }
+  </div>
+
+  <div class="row">
+    <div class="field">
+      <label for="duree">Durée (minutes)</label>
+      <input id="duree" type="number" formControlName="dureeMinutes" />
+      @if (dureeMinutes.touched && dureeMinutes.errors) { <small class="error">Entre 15 et 240 minutes.</small> }
+    </div>
+    <div class="field">
+      <label for="capacite">Capacité maximale</label>
+      <input id="capacite" type="number" formControlName="capaciteMax" />
+      @if (capaciteMax.touched && capaciteMax.errors) { <small class="error">Au moins 1 place.</small> }
+    </div>
+  </div>
+
+  <div class="buttons">
+    <button type="button" class="btn btn-ghost" (click)="annuler.emit()">Annuler</button>
+    <button type="submit" class="btn btn-primary" [disabled]="enCours">
+      {{ enCours ? 'Enregistrement...' : (cours ? 'Mettre à jour' : 'Créer') }}
+    </button>
+  </div>
+</form>

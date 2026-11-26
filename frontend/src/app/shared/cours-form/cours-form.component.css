@@ -1,0 +1,7 @@
+.form { max-width: 720px; display: flex; flex-direction: column; gap: 20px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.field { display: flex; flex-direction: column; }
+.error { color: var(--danger); margin-top: 6px; font-size: 0.82rem; }
+.alert { background: var(--danger-soft); color: var(--danger); padding: 12px 14px; border-radius: 10px; font-weight: 500; }
+.buttons { display: flex; justify-content: flex-end; gap: 12px; }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }

@@ -1,0 +1,22 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { CoursListComponent } from './cours-list.component';
+
+describe('CoursListComponent', () => {
+  let component: CoursListComponent;
+  let fixture: ComponentFixture<CoursListComponent>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [CoursListComponent],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(CoursListComponent);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
