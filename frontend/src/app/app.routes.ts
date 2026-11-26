@@ -3,7 +3,8 @@ import { AbonnementListComponent } from './pages/abonnement-list/abonnement-list
 import { AbonnementEditComponent } from './pages/abonnement-edit/abonnement-edit.component';
 import { AdherentListComponent } from './pages/adherent-list/adherent-list.component';
 import { AdherentEditComponent } from './pages/adherent-edit/adherent-edit.component';
-
+import { CoursListComponent } from './pages/cours-list/cours-list.component';
+import { CoursEditComponent } from './pages/cours-edit/cours-edit.component';
 
 export const routes: Routes = [
   { path: 'adherents', component: AdherentListComponent },
@@ -13,5 +14,8 @@ export const routes: Routes = [
   { path: 'abonnements', component: AbonnementListComponent },
   { path: 'abonnements/nouveau', component: AbonnementEditComponent },
   { path: 'abonnements/:id/modifier', component: AbonnementEditComponent },
+  { path: 'cours', component: CoursListComponent },
+  { path: 'cours/nouveau', component: CoursEditComponent },
+  { path: 'cours/:id/modifier', component: CoursEditComponent },
   { path: '**', redirectTo: 'abonnements' }
 ];
