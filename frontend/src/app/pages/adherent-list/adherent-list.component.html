@@ -1,0 +1,61 @@
+<div class="page-header">
+  <div>
+    <h2>Adhérents</h2>
+    <p>{{ total() }} adhérent(s) inscrit(s)</p>
+  </div>
+  <a class="btn btn-primary" routerLink="/adherents/nouveau">＋ Nouvel adhérent</a>
+</div>
+
+<div class="card">
+  <div class="toolbar">
+    <input type="search" placeholder="🔍 Rechercher par nom, prénom ou email..."
+           [value]="recherche()" (input)="onRecherche($event)" />
+    <span class="resultats">{{ lignes().length }} résultat(s)</span>
+  </div>
+
+  @if (lignes().length === 0) {
+    <div class="empty">
+      <div class="icon">👥</div>
+      <h3>Aucun adhérent trouvé</h3>
+      <p>Modifiez la recherche ou ajoutez un nouvel adhérent.</p>
+    </div>
+  } @else {
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Adhérent</th>
+            <th>Téléphone</th>
+            <th>Abonnement</th>
+            <th>Jours restants</th>
+            <th>Statut</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (l of lignes(); track l.id) {
+            @let jours = l.dateInscription | joursRestants: l.dureeMois;
+            <tr>
+              <td>
+                <strong>{{ l.prenom }} {{ l.nom }}</strong>
+                <div class="sous-texte">{{ l.email }}</div>
+              </td>
+              <td>{{ l.telephone || '—' }}</td>
+              <td>{{ l.abonnementNom || '—' }}</td>
+              <td>
+                @if (jours === null) { — }
+                @else if (jours < 0) { Expiré depuis {{ -jours }} j }
+                @else { {{ jours }} j }
+              </td>
+              <td><app-status-badge [jours]="jours" /></td>
+              <td class="actions">
+                <a class="btn btn-ghost" [routerLink]="['/adherents', l.id, 'modifier']">✏️</a>
+                <button class="btn btn-danger" (click)="supprimer(l)">🗑</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>
