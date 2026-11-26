@@ -115,3 +115,6 @@ input:focus, select:focus, textarea:focus {
 .empty .icon { font-size: 2.5rem; margin-bottom: 8px; }
 a.btn { text-decoration: none; }
 textarea { resize: vertical; }
+
+.badge-warn { background: #fffbeb; color: #b45309; }
+.badge-muted { background: #f1f5f9; color: var(--muted); }
