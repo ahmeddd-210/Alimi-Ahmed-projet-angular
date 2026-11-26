@@ -20,10 +20,14 @@
   <div class="jauge" [attr.aria-label]="remplissage() + '% rempli'">
     <div class="jauge-fill" [style.width.%]="remplissage()" [class.plein]="complet()"></div>
   </div>
-  <small class="muted">{{ cours().placesReservees }} / {{ cours().capaciteMax }} réservées</small>
+  <small class="muted">{{ nbReservees() }} / {{ cours().capaciteMax }} réservées</small>
 
   <div class="actions">
-    <a class="btn btn-ghost" [routerLink]="['/cours', cours().id, 'modifier']">✏️ Modifier</a>
-    <button class="btn btn-danger" (click)="supprimer.emit(cours())">🗑</button>
-  </div>
+  @if (!passe() && !complet()) {
+    <a class="btn btn-primary" routerLink="/reservations/nouveau"
+       [queryParams]="{ coursId: cours().id }">🎟️ Réserver</a>
+  }
+  <a class="btn btn-ghost" [routerLink]="['/cours', cours().id, 'modifier']">✏️</a>
+  <button class="btn btn-danger" (click)="supprimer.emit(cours())">🗑</button>
+</div>
 </article>
