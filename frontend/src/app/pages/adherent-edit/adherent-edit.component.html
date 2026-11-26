@@ -1,0 +1,14 @@
+<div class="page-header">
+  <div>
+    <h2>{{ id === null ? 'Nouvel adhérent' : 'Modifier l\'adhérent' }}</h2>
+    <p>Renseignez les informations de l'adhérent.</p>
+  </div>
+</div>
+
+<app-adherent-form
+  [adherent]="adherent()"
+  [abonnements]="abonnements()"
+  [erreur]="erreur()"
+  [enCours]="enCours()"
+  (enregistrer)="sauvegarder($event)"
+  (annuler)="retour()" />

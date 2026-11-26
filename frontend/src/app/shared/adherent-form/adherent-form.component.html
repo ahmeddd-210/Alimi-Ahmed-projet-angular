@@ -1,0 +1,71 @@
+<form class="card form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+  @if (erreur) {
+    <div class="alert">{{ erreur }}</div>
+  }
+
+  <div class="row">
+    <div class="field">
+      <label for="prenom">Prénom</label>
+      <input id="prenom" formControlName="prenom" placeholder="Sarra" />
+      @if (prenom.touched && prenom.errors) {
+        <small class="error">Le prénom est obligatoire (100 caractères maximum).</small>
+      }
+    </div>
+
+    <div class="field">
+      <label for="nom">Nom</label>
+      <input id="nom" formControlName="nom" placeholder="Ben Ali" />
+      @if (nom.touched && nom.errors) {
+        <small class="error">Le nom est obligatoire (100 caractères maximum).</small>
+      }
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="email">Email</label>
+    <input id="email" type="email" formControlName="email" placeholder="sarra@mail.com" />
+    @if (email.touched && email.errors) {
+      <small class="error">
+        @if (email.errors['required']) { L'email est obligatoire. }
+        @else if (email.errors['email']) { Format d'email invalide. }
+      </small>
+    }
+  </div>
+
+  <div class="row">
+    <div class="field">
+      <label for="telephone">Téléphone</label>
+      <input id="telephone" formControlName="telephone" placeholder="22123456" />
+      @if (telephone.touched && telephone.errors) {
+        <small class="error">Le numéro doit contenir exactement 8 chiffres.</small>
+      }
+    </div>
+
+    <div class="field">
+      <label for="naissance">Date de naissance</label>
+      <input id="naissance" type="date" formControlName="dateNaissance" />
+      @if (dateNaissance.touched && dateNaissance.errors?.['ageMinimum']) {
+        <small class="error">
+          L'adhérent doit avoir au moins {{ dateNaissance.errors?.['ageMinimum'].ans }} ans.
+        </small>
+      }
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="abonnement">Abonnement</label>
+    <select id="abonnement" formControlName="abonnementId">
+      <option [ngValue]="null">Aucun abonnement</option>
+      @for (a of abonnements; track a.id) {
+        <option [ngValue]="a.id">{{ a.nom }} · {{ a.prix }} TND · {{ a.dureeMois }} mois</option>
+      }
+    </select>
+  </div>
+
+  <div class="buttons">
+    <button type="button" class="btn btn-ghost" (click)="annuler.emit()">Annuler</button>
+    <button type="submit" class="btn btn-primary" [disabled]="enCours">
+      {{ enCours ? 'Enregistrement...' : (adherent ? 'Mettre à jour' : 'Créer') }}
+    </button>
+  </div>
+</form>
