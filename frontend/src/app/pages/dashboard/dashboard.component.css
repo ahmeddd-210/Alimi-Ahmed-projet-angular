@@ -1,0 +1,16 @@
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; margin-bottom: 24px; }
+.colonnes { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+h3 { font-size: 1.05rem; margin-bottom: 16px; }
+.liste { list-style: none; margin: 0 0 16px; padding: 0; }
+.liste li { display: flex; justify-content: space-between; align-items: center; gap: 12px;
+            padding: 12px 0; border-bottom: 1px solid var(--border); }
+.liste li:last-child { border-bottom: none; }
+.sous-texte { color: var(--muted); font-size: 0.85rem; }
+.vide { color: var(--muted); font-style: italic; }
+.lien { color: var(--primary); font-weight: 600; text-decoration: none; font-size: 0.9rem; }
+.lien:hover { text-decoration: underline; }
+.barre-ligne { margin-bottom: 14px; }
+.barre-titre { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 6px; }
+.barre { height: 10px; background: var(--border); border-radius: 999px; overflow: hidden; }
+.barre-fill { height: 100%; background: var(--primary); border-radius: 999px; transition: width 0.3s; }
+.resume { margin: 16px 0 0; color: var(--muted); font-size: 0.85rem; }

@@ -1,0 +1,85 @@
+<div class="page-header">
+  <div>
+    <h2>Tableau de bord</h2>
+    <p>Vue d'ensemble du club · {{ aujourdhui | date: 'fullDate' }}</p>
+  </div>
+  <a class="btn btn-primary" routerLink="/reservations/nouveau">＋ Nouvelle réservation</a>
+</div>
+
+<section class="stats">
+  <app-stat-card icone="👥" libelle="Adhérents actifs" couleur="violet"
+    [valeur]="actifs()" [detail]="totalAdherents() + ' inscrits au total'" />
+  <app-stat-card icone="⏳" libelle="Expirent sous 7 jours" couleur="orange"
+    [valeur]="aRelancer().length" detail="À relancer" />
+  <app-stat-card icone="📅" libelle="Cours à venir" couleur="vert"
+    [valeur]="nbCoursAVenir()" />
+  <app-stat-card icone="📈" libelle="Taux de remplissage" couleur="violet"
+    [valeur]="tauxRemplissage() + ' %'" [detail]="reservationsConfirmees() + ' réservation(s) confirmée(s)'" />
+</section>
+
+<div class="colonnes">
+  <section class="card">
+    <h3>Prochains cours</h3>
+    @if (prochainsCours().length === 0) {
+      <p class="vide">Aucun cours programmé.</p>
+    } @else {
+      <ul class="liste">
+        @for (c of prochainsCours(); track c.id) {
+          <li>
+            <div>
+              <strong>{{ c.titre }}</strong>
+              <div class="sous-texte">
+                {{ c.dateHeure | date: 'EEE d MMM, HH:mm' }} · {{ c.coach }}
+              </div>
+            </div>
+            @if (c.placesRestantes === 0) {
+              <span class="badge badge-danger">Complet</span>
+            } @else {
+              <span class="badge badge-success">{{ c.placesRestantes }} place(s)</span>
+            }
+          </li>
+        }
+      </ul>
+    }
+    <a class="lien" routerLink="/cours">Voir le planning →</a>
+  </section>
+
+  <section class="card">
+    <h3>Abonnements à renouveler</h3>
+    @if (aRelancer().length === 0) {
+      <p class="vide">Aucun abonnement n'expire cette semaine. 🎉</p>
+    } @else {
+      <ul class="liste">
+        @for (a of aRelancer(); track a.id) {
+          <li>
+            <div>
+              <strong>{{ a.prenom }} {{ a.nom }}</strong>
+              <div class="sous-texte">{{ a.abonnementNom }} · {{ a.email }}</div>
+            </div>
+            <span class="badge badge-warn">
+              {{ a.jours === 0 ? "Aujourd'hui" : a.jours + ' j' }}
+            </span>
+          </li>
+        }
+      </ul>
+    }
+    <a class="lien" routerLink="/adherents">Voir les adhérents →</a>
+  </section>
+
+  <section class="card">
+    <h3>Répartition par abonnement</h3>
+    @if (repartition().length === 0) {
+      <p class="vide">Aucun abonnement défini.</p>
+    } @else {
+      @for (r of repartition(); track r.nom) {
+        <div class="barre-ligne">
+          <div class="barre-titre"><span>{{ r.nom }}</span><strong>{{ r.nb }}</strong></div>
+          <div class="barre"><div class="barre-fill" [style.width.%]="r.pourcentage"></div></div>
+        </div>
+      }
+    }
+    <p class="resume">
+      {{ expires() }} expiré(s) · {{ sansAbonnement() }} sans abonnement
+    </p>
+  </section>
+</div>
