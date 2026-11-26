@@ -1,0 +1,11 @@
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 16px; }
+.toolbar select { max-width: 280px; }
+.chips { display: flex; gap: 8px; }
+.chip { padding: 7px 16px; border-radius: 999px; border: 1px solid var(--border); background: #fff;
+        font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; color: var(--muted); }
+.chip.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+.resultats { margin-left: auto; color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
+.table-wrap { overflow-x: auto; }
+tr.annulee td { opacity: .55; }
+.actions { display: flex; gap: 8px; justify-content: flex-end; }
+.actions .btn { padding: 8px 12px; }

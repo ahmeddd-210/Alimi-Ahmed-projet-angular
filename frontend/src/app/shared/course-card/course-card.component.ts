@@ -1,7 +1,8 @@
-import { Component, computed, EventEmitter, input, Output } from '@angular/core';
+import { Component, computed, EventEmitter, inject, input, Output } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Cours } from '../../models/cours.model';
+import { ReservationService } from '../../services/reservation.service';
 
 @Component({
   selector: 'app-course-card',
@@ -11,7 +12,14 @@ import { Cours } from '../../models/cours.model';
 })
 export class CourseCardComponent {
   cours = input.required<Cours>();
+  private reservationService = inject(ReservationService);
 
+  nbReservees = computed(() =>
+  this.reservationService.reservations()
+    .filter(r => r.coursId === this.cours().id && r.statut === 'CONFIRMEE')
+    .length
+  );
+  
   @Output() supprimer = new EventEmitter<Cours>();
 
   complet = computed(() => this.cours().placesRestantes === 0);

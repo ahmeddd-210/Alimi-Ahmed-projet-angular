@@ -48,9 +48,11 @@
                 @else { {{ jours }} j }
               </td>
               <td><app-status-badge [jours]="jours" /></td>
-              <td class="actions">
-                <a class="btn btn-ghost" [routerLink]="['/adherents', l.id, 'modifier']">✏️</a>
-                <button class="btn btn-danger" (click)="supprimer(l)">🗑</button>
+              <td>
+                <div class="actions">
+                  <a class="btn btn-ghost" [routerLink]="['/adherents', l.id, 'modifier']">✏️</a>
+                  <button class="btn btn-danger" (click)="supprimer(l)">🗑</button>
+                </div>
               </td>
             </tr>
           }

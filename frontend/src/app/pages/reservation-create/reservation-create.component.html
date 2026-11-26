@@ -1,0 +1,15 @@
+<div class="page-header">
+  <div>
+    <h2>Nouvelle réservation</h2>
+    <p>Choisissez un adhérent et un cours.</p>
+  </div>
+</div>
+
+<app-reservation-form
+  [adherents]="adherents()"
+  [cours]="coursAVenir()"
+  [coursIdInitial]="coursIdInitial"
+  [erreur]="erreur()"
+  [enCours]="enCours()"
+  (enregistrer)="sauvegarder($event)"
+  (annuler)="retour()" />

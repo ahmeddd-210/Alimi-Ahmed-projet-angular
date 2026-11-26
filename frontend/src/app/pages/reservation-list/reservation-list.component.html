@@ -1,0 +1,74 @@
+<div class="page-header">
+  <div>
+    <h2>Réservations</h2>
+    <p>{{ confirmees() }} réservation(s) confirmée(s)</p>
+  </div>
+  <a class="btn btn-primary" routerLink="/reservations/nouveau">＋ Nouvelle réservation</a>
+</div>
+
+<div class="card">
+  <div class="toolbar">
+    <select (change)="onAdherent($event)">
+      <option value="">Tous les adhérents</option>
+      @for (a of adherents(); track a.id) {
+        <option [value]="a.id">{{ a.prenom }} {{ a.nom }}</option>
+      }
+    </select>
+
+    <div class="chips">
+      <button class="chip" [class.on]="filtreStatut() === null" (click)="filtreStatut.set(null)">Toutes</button>
+      <button class="chip" [class.on]="filtreStatut() === 'CONFIRMEE'" (click)="filtreStatut.set('CONFIRMEE')">Confirmées</button>
+      <button class="chip" [class.on]="filtreStatut() === 'ANNULEE'" (click)="filtreStatut.set('ANNULEE')">Annulées</button>
+    </div>
+
+    <span class="resultats">{{ liste().length }} résultat(s)</span>
+  </div>
+
+  @if (liste().length === 0) {
+    <div class="empty">
+      <div class="icon">🎟️</div>
+      <h3>Aucune réservation</h3>
+      <p>Réservez un cours pour un adhérent ou modifiez les filtres.</p>
+    </div>
+  } @else {
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Adhérent</th>
+            <th>Cours</th>
+            <th>Date du cours</th>
+            <th>Réservé le</th>
+            <th>Statut</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (r of liste(); track r.id) {
+            <tr [class.annulee]="r.statut === 'ANNULEE'">
+              <td><strong>{{ r.adherentNom }}</strong></td>
+              <td>{{ r.coursTitre }}</td>
+              <td>{{ r.coursDateHeure | date: 'EEE d MMM, HH:mm' }}</td>
+              <td>{{ r.dateReservation | date: 'dd/MM/yyyy HH:mm' }}</td>
+              <td>
+                @if (r.statut === 'CONFIRMEE') {
+                  <span class="badge badge-success">Confirmée</span>
+                } @else {
+                  <span class="badge badge-danger">Annulée</span>
+                }
+              </td>
+              <td>
+                <div class="actions">
+                @if (r.statut === 'CONFIRMEE') {
+                    <button class="btn btn-ghost" (click)="annuler(r)">Annuler</button>
+                }
+                <button class="btn btn-danger" (click)="supprimer(r)">🗑</button>
+                </div>
+               </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

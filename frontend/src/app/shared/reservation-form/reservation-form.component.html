@@ -1,0 +1,51 @@
+<form class="card form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+  @if (erreur) {
+    <div class="alert">{{ erreur }}</div>
+  }
+
+  <div class="field">
+    <label for="adherent">Adhérent</label>
+    <select id="adherent" formControlName="adherentId">
+      <option [ngValue]="null">— Choisir un adhérent —</option>
+      @for (a of adherents; track a.id) {
+        <option [ngValue]="a.id">{{ a.prenom }} {{ a.nom }} ({{ a.email }})</option>
+      }
+    </select>
+    @if (adherentId.touched && adherentId.errors) {
+      <small class="error">Veuillez choisir un adhérent.</small>
+    }
+  </div>
+
+  <div class="field">
+    <label for="cours">Cours</label>
+    <select id="cours" formControlName="coursId">
+      <option [ngValue]="null">— Choisir un cours —</option>
+      @for (c of cours; track c.id) {
+        <option [ngValue]="c.id">
+          {{ c.titre }} · {{ c.dateHeure | date: 'EEE d MMM, HH:mm' }}
+          {{ c.placesRestantes === 0 ? '· COMPLET' : '· ' + c.placesRestantes + ' place(s)' }}
+        </option>
+      }
+    </select>
+    @if (coursId.touched && coursId.errors) {
+      <small class="error">Veuillez choisir un cours.</small>
+    }
+  </div>
+
+  @if (coursChoisi; as c) {
+    <div class="resume">
+      <strong>{{ c.titre }}</strong> avec {{ c.coach }} · {{ c.salle || 'salle non précisée' }}<br />
+      {{ c.dateHeure | date: 'fullDate' }} à {{ c.dateHeure | date: 'HH:mm' }} · {{ c.dureeMinutes }} min<br />
+      <span class="places" [class.complet]="c.placesRestantes === 0">
+        {{ c.placesReservees }} / {{ c.capaciteMax }} places réservées
+      </span>
+    </div>
+  }
+
+  <div class="buttons">
+    <button type="button" class="btn btn-ghost" (click)="annuler.emit()">Annuler</button>
+    <button type="submit" class="btn btn-primary" [disabled]="enCours">
+      {{ enCours ? 'Réservation...' : 'Réserver' }}
+    </button>
+  </div>
+</form>
