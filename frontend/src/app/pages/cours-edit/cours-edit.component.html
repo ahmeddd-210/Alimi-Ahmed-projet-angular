@@ -1,0 +1,9 @@
+<div class="page-header">
+  <div>
+    <h2>{{ id === null ? 'Nouveau cours' : 'Modifier le cours' }}</h2>
+    <p>Renseignez les informations du cours.</p>
+  </div>
+</div>
+
+<app-cours-form [cours]="cours()" [erreur]="erreur()" [enCours]="enCours()"
+  (enregistrer)="sauvegarder($event)" (annuler)="retour()" />
