@@ -1,0 +1,29 @@
+<article class="card cours" [class.passe]="passe()">
+  <div class="top">
+    <span class="badge">{{ cours().niveau || 'TOUS NIVEAUX' }}</span>
+    @if (passe()) {
+      <span class="badge badge-muted">Terminé</span>
+    } @else if (complet()) {
+      <span class="badge badge-danger">Complet</span>
+    } @else {
+      <span class="badge badge-success">
+        {{ cours().capaciteMax - (cours().placesReservees || 0) }} place(s)
+      </span>
+    }
+  </div>
+
+  <h3>{{ cours().titre }}</h3>
+  <p class="meta">👤 {{ cours().coach }}</p>
+  <p class="meta">📍 {{ cours().salle || 'Salle non précisée' }}</p>
+  <p class="meta">🕒 {{ cours().dateHeure | date: 'EEE d MMM, HH:mm' }} · {{ cours().dureeMinutes }} min</p>
+
+  <div class="jauge" [attr.aria-label]="remplissage() + '% rempli'">
+    <div class="jauge-fill" [style.width.%]="remplissage()" [class.plein]="complet()"></div>
+  </div>
+  <small class="muted">{{ cours().placesReservees }} / {{ cours().capaciteMax }} réservées</small>
+
+  <div class="actions">
+    <a class="btn btn-ghost" [routerLink]="['/cours', cours().id, 'modifier']">✏️ Modifier</a>
+    <button class="btn btn-danger" (click)="supprimer.emit(cours())">🗑</button>
+  </div>
+</article>
