@@ -1,6 +1,20 @@
-Backend/target/
+# Variables d'environnement
+.env
+
+# Backend (Java / Maven)
+backend/target/
+backend/fitclub-api/target/
+
+# Frontend (Angular / Node)
 node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/coverage/
+
+# IDE & Éditeurs
 .idea/
 .vscode/
-.env
+
+# Logs
 *.log
