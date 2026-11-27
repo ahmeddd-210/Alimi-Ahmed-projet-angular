@@ -37,7 +37,7 @@ Le projet repose sur une architecture 3-tiers conteneurisée via Docker Compose 
     ├── Backend/
     │   └── fitclub-api/          # Code source Spring Boot, pom.xml et Dockerfile backend
     ├── frontend/                 # Code source Angular, tests unitaires (.spec.ts), nginx.conf et Dockerfile
-    ├── docs/                     # Captures d'écran (Swagger UI) et schémas d'architecture / UML
+    ├── docs/                     # Captures d'écran (Swagger UI)
     ├── rapport/                  # Rapport final du projet au format PDF
     ├── presentation/             # Support de présentation pour la soutenance
     ├── docker-compose.yml        # Orchestration complète (MySQL + API + Frontend)
